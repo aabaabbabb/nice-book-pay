@@ -16,7 +16,7 @@ spring:
       force: true
   data:
     redis:
-      host: 122.114.58.185
+      host: 62.234.21.225
       port: 6379
       password: nice@Redis6688
       timeout: 3000

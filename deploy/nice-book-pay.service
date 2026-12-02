@@ -1,0 +1,27 @@
+[Unit]
+Description=Nice Book Pay Service
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/nice-book-pay
+
+ExecStart=/usr/bin/java \
+  -Xms256m \
+  -Xmx512m \
+  -XX:+HeapDumpOnOutOfMemoryError \
+  -XX:HeapDumpPath=/var/log/nice-book-pay/heapdump.hprof \
+  -XX:+ExitOnOutOfMemoryError \
+  -jar /opt/nice-book-pay/app.jar
+
+Restart=always
+RestartSec=5
+StartLimitIntervalSec=0
+
+StandardOutput=append:/var/log/nice-book-pay/stdout.log
+StandardError=append:/var/log/nice-book-pay/stderr.log
+SyslogIdentifier=nice-book-pay
+
+[Install]
+WantedBy=multi-user.target
